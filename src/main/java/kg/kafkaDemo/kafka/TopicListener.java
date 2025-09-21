@@ -11,11 +11,16 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class TopicListener {
 
+    private final TopicProducer producer;
+
     @KafkaListener(topics = "demo-topic", groupId = "demo-group")
     public void consumeMessage(MessageDto messageDto){
         log.info("Received message from topic: 'demo-topic'");
         log.info("Author: {}", messageDto.getAuthor());
         log.info("Content: {}", messageDto.getContent());
+
+        log.info("Proccessing finished successfully. Sending success report...");
+        producer.sendSuccessReport(messageDto.getAuthor());
     }
 
 }
